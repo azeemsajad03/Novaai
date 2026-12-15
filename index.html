@@ -1,0 +1,1865 @@
+ <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaAI v5.7 | Workspace Chat + 50+ Features</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --primary: #00E5FF;
+            --secondary: #00E5FF;
+            --dark: #050816;
+            --card: #0F172A;
+            --text: #ffffff;
+            --text-light: #94A3B8;
+            --border: rgba(255, 255, 255, .08);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--dark);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #09101f; }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 30px; }
+
+        header {
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 999;
+            backdrop-filter: blur(18px);
+            background: rgba(5, 8, 22, .78);
+            border-bottom: 1px solid rgba(255, 255, 255, .06);
+        }
+
+        .navbar {
+            width: 90%;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 18px var(--primary));
+        }
+
+        .logo h2 {
+            color: white;
+            font-size: 26px;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            transition: .35s;
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+
+        .start-btn {
+            padding: 10px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            color: #000;
+            font-weight: 600;
+            background: var(--primary);
+            transition: .35s;
+        }
+
+        .hero {
+            width: 90%;
+            margin: auto;
+            min-height: 100vh;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 60px;
+            padding-top: 120px;
+        }
+
+        .hero-left { flex: 1; }
+        .hero-tag {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 40px;
+            background: rgba(0, 229, 255, .12);
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        .hero-left h1 { font-size: 50px; line-height: 1.2; margin-bottom: 20px; }
+        .hero-left h1 span { color: var(--primary); }
+        .hero-left p { color: var(--text-light); line-height: 1.8; margin-bottom: 30px; font-size: 17px; }
+        .hero-buttons { display: flex; gap: 20px; flex-wrap: wrap; }
+
+        .btn {
+            background: var(--primary);
+            color: #000;
+            text-decoration: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: .35s;
+            display: inline-block;
+        }
+
+        .btn-outline {
+            border: 2px solid var(--primary);
+            color: white;
+            text-decoration: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            transition: .35s;
+            display: inline-block;
+        }
+
+        .btn-outline:hover { background: var(--primary); color: #000; }
+
+        @keyframes floatGirl {
+            0% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-12px) scale(1.02); }
+            100% { transform: translateY(0px) scale(1); }
+        }
+
+        @keyframes activePulse {
+            0% { filter: drop-shadow(0 0 28px rgba(0, 229, 255, .65)); }
+            50% { filter: drop-shadow(0 0 48px rgba(0, 229, 255, .95)); }
+            100% { filter: drop-shadow(0 0 28px rgba(0, 229, 255, .65)); }
+        }
+
+        @keyframes msgPop {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes dotBounce {
+            0%, 80%, 100% { transform: scale(0.6); opacity: 0.45; }
+            40% { transform: scale(1.1); opacity: 1; }
+        }
+
+        @keyframes priceCardClick {
+            0% { transform: scale(1) translateY(0); box-shadow: 0 0 0 rgba(0, 229, 255, 0); }
+            40% { transform: scale(1.035) translateY(-8px); box-shadow: 0 14px 36px rgba(0, 229, 255, 0.35); }
+            100% { transform: scale(1) translateY(-4px); box-shadow: 0 10px 26px rgba(0, 229, 255, 0.22); }
+        }
+
+        .hero-right { flex: 1; display: flex; justify-content: center; }
+        .hero-right img {
+            width: 100%;
+            max-width: 550px;
+            height: auto;
+            animation: floatGirl 4s ease-in-out infinite;
+            filter: drop-shadow(0 0 35px rgba(0, 229, 255, .6));
+            transition: .3s;
+        }
+        .hero-right img.speaking {
+            animation: floatGirl 2.2s ease-in-out infinite, activePulse 1.3s ease-in-out infinite;
+        }
+
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 { font-size: 40px; color: var(--primary); margin-bottom: 10px; }
+        .section-title p { color: var(--text-light); font-size: 16px; }
+
+        .features { width: 90%; margin: 100px auto; }
+        .features-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; }
+        .feature-card {
+            background: rgba(15, 23, 42, .85);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 32px 24px;
+            text-align: center;
+            cursor: pointer;
+            transition: .35s;
+        }
+        .feature-card:hover { transform: translateY(-10px); border-color: var(--primary); box-shadow: 0 0 30px rgba(0, 229, 255, .2); }
+        .feature-card i { font-size: 42px; color: var(--primary); margin-bottom: 18px; }
+        .feature-card h3 { font-size: 21px; margin-bottom: 12px; }
+        .feature-card p { color: var(--text-light); line-height: 1.7; font-size: 14.5px; }
+
+        .chat-demo { width: 90%; margin: 100px auto; }
+        .chat-container-wrapper {
+            display: flex;
+            max-width: 1220px;
+            margin: auto;
+            gap: 20px;
+        }
+
+        .chat-sidebar {
+            width: 285px;
+            background: rgba(15, 23, 42, 0.92);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            height: 690px;
+        }
+
+        .new-chat-btn {
+            background: var(--primary);
+            color: #000;
+            border: none;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 10px;
+            transition: .25s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .new-chat-btn:hover { box-shadow: 0 0 16px var(--primary); }
+
+        .export-chat-btn {
+            background: rgba(0, 229, 255, 0.12);
+            color: var(--primary);
+            border: 1px solid rgba(0, 229, 255, 0.35);
+            padding: 9px 12px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.82rem;
+            cursor: pointer;
+            margin-bottom: 12px;
+            transition: .25s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+        }
+        .export-chat-btn:hover { background: rgba(0, 229, 255, 0.22); }
+
+        .chat-search-input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            color: #fff;
+            padding: 8px 11px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            outline: none;
+            margin-bottom: 10px;
+            transition: .25s;
+        }
+        .chat-search-input:focus { border-color: var(--primary); }
+
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .history-item {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid transparent;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 0.83rem;
+            color: var(--text-light);
+            cursor: pointer;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            transition: .22s;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .history-item:hover { background: rgba(0, 229, 255, 0.1); color: var(--primary); }
+        .history-item.active {
+            background: rgba(0, 229, 255, 0.16);
+            border-color: var(--primary);
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .main-chat-area { flex: 1; }
+        .chat-container {
+            background: rgba(15, 23, 42, .88);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            height: 690px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 35px rgba(0, 229, 255, .12);
+        }
+
+        .chat-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 22px;
+            background: rgba(255, 255, 255, .03);
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+        .chat-header img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+        .chat-header span.title-text { font-size: 17px; font-weight: 600; }
+
+        .hub-open-btn {
+            background: rgba(0, 229, 255, 0.14);
+            border: 1px solid rgba(0, 229, 255, 0.45);
+            color: var(--primary);
+            padding: 6px 12px;
+            border-radius: 18px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .25s;
+        }
+        .hub-open-btn:hover { background: var(--primary); color: #000; }
+
+        .live-state-pill {
+            font-size: 0.75rem;
+            padding: 5px 12px;
+            border-radius: 20px;
+            background: rgba(0, 229, 255, 0.14);
+            color: var(--primary);
+            border: 1px solid rgba(0, 229, 255, 0.35);
+            margin-left: auto;
+        }
+
+        .clear-msg-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            color: var(--text-light);
+            padding: 6px 10px;
+            border-radius: 18px;
+            font-size: 0.74rem;
+            cursor: pointer;
+            transition: .25s;
+        }
+        .clear-msg-btn:hover { border-color: #ff5c77; color: #ff5c77; }
+
+        .voice-toggle-btn {
+            background: rgba(0, 229, 255, 0.08);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: .3s;
+        }
+        .voice-toggle-btn:hover { background: rgba(0, 229, 255, 0.2); }
+        .voice-toggle-btn.muted { border-color: #ff0055; color: #ff0055; background: transparent; }
+
+        .chat-body {
+            flex: 1;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            overflow-y: auto;
+        }
+
+        .workspace-welcome {
+            margin: auto 0;
+            text-align: center;
+            padding: 12px 10px;
+        }
+        .workspace-badge {
+            width: 58px;
+            height: 58px;
+            margin: 0 auto 14px auto;
+            border-radius: 16px;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(0, 229, 255, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 0 22px rgba(0, 229, 255, 0.18);
+        }
+        .workspace-badge img {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.5));
+        }
+        .workspace-welcome h3 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+        .workspace-welcome p {
+            color: var(--text-light);
+            font-size: 13.5px;
+            margin-bottom: 20px;
+        }
+
+        .starter-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(130px, 1fr));
+            gap: 12px;
+            max-width: 820px;
+            margin: 0 auto;
+            text-align: left;
+        }
+        .starter-tile {
+            background: rgba(24, 34, 53, 0.9);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 13px 12px;
+            cursor: pointer;
+            transition: .25s;
+        }
+        .starter-tile:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            background: rgba(0, 229, 255, 0.08);
+        }
+        .starter-tile i {
+            color: var(--primary);
+            font-size: 15px;
+            margin-bottom: 7px;
+            display: block;
+        }
+        .starter-tile .st-title {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 3px;
+        }
+        .starter-tile .st-sub {
+            font-size: 0.72rem;
+            color: var(--text-light);
+            line-height: 1.35;
+        }
+
+        .message {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            animation: msgPop 0.25s ease-out;
+        }
+        .message img.avatar-img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+        .message.user { justify-content: flex-end; }
+        .message.user .text {
+            background: var(--primary);
+            color: #000;
+            font-weight: 500;
+            border-bottom-right-radius: 4px;
+        }
+
+        .text {
+            max-width: 82%;
+            background: #182235;
+            color: #fff;
+            padding: 14px 18px;
+            border-radius: 16px;
+            border-bottom-left-radius: 4px;
+            line-height: 1.65;
+            font-size: 0.93rem;
+            word-wrap: break-word;
+        }
+
+        .msg-meta {
+            margin-top: 6px;
+            font-size: 0.68rem;
+            opacity: 0.72;
+        }
+
+        .typing-dots {
+            display: inline-flex;
+            gap: 4px;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+        .typing-dots span {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--primary);
+            animation: dotBounce 1.2s infinite ease-in-out;
+        }
+        .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+        .attached-preview {
+            display: none;
+            padding: 8px 20px;
+            background: rgba(0, 229, 255, 0.08);
+            border-top: 1px solid var(--border);
+            font-size: 0.84rem;
+            color: var(--primary);
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .chat-input {
+            display: flex;
+            padding: 15px 18px;
+            border-top: 1px solid var(--border);
+            background: rgba(0, 0, 0, 0.25);
+            align-items: center;
+            gap: 10px;
+        }
+        .icon-btn {
+            background: transparent;
+            border: none;
+            color: var(--primary);
+            font-size: 1.15rem;
+            cursor: pointer;
+            padding: 6px;
+            transition: .25s;
+        }
+        .icon-btn:hover { transform: scale(1.1); color: #7cf2ff; }
+
+        .chat-input input[type="text"] {
+            flex: 1;
+            background: #111827;
+            border: none;
+            color: white;
+            padding: 14px 18px;
+            border-radius: 30px;
+            outline: none;
+            font-size: 0.94rem;
+        }
+        .chat-input button#sendBtn {
+            width: 48px;
+            height: 48px;
+            border: none;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+            transition: .3s;
+            flex-shrink: 0;
+        }
+        .chat-input button#sendBtn:hover { transform: scale(1.08); box-shadow: 0 0 16px var(--primary); }
+
+        .features-modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 18, 0.82);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .features-modal-backdrop.open { display: flex; }
+
+        .features-modal {
+            width: 100%;
+            max-width: 960px;
+            max-height: 85vh;
+            background: #0d1526;
+            border: 1px solid rgba(0, 229, 255, 0.35);
+            border-radius: 22px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+        }
+
+        .key-modal-box {
+            max-width: 500px;
+            max-height: none;
+        }
+
+        .key-input {
+            width: 100%;
+            background: #111827;
+            border: 1px solid var(--border);
+            color: #fff;
+            padding: 12px 14px;
+            border-radius: 12px;
+            outline: none;
+            font-size: 0.9rem;
+        }
+        .key-input:focus { border-color: var(--primary); }
+
+        .modal-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .modal-top h3 { color: var(--primary); font-size: 22px; }
+        .modal-close-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border);
+            color: #fff;
+            padding: 7px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .modal-close-btn:hover { border-color: #ff5c77; color: #ff5c77; }
+
+        .modal-controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+        .modal-search {
+            flex: 1;
+            min-width: 220px;
+            background: #111827;
+            border: 1px solid var(--border);
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 12px;
+            outline: none;
+            font-size: 0.88rem;
+        }
+        .modal-search:focus { border-color: var(--primary); }
+
+        .cat-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+        .cat-pill {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            color: var(--text-light);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.76rem;
+            cursor: pointer;
+            transition: .2s;
+        }
+        .cat-pill.active, .cat-pill:hover {
+            background: rgba(0, 229, 255, 0.16);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .features-grid-50 {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 12px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .f50-item {
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 12px 14px;
+            cursor: pointer;
+            transition: .2s;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .f50-item:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            background: rgba(0, 229, 255, 0.08);
+        }
+        .f50-title { font-size: 0.85rem; font-weight: 600; color: #fff; }
+        .f50-cat { font-size: 0.7rem; color: var(--primary); }
+
+        .pricing { width: 90%; margin: 100px auto; }
+        .pricing-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .price-card {
+            background: rgba(15, 23, 42, .85);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 35px 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .price-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(0, 229, 255, 0.45);
+        }
+        .price-card.clicked-anim {
+            animation: priceCardClick 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            border-color: var(--primary);
+        }
+        .price-card.selected-plan {
+            border-color: var(--primary);
+            box-shadow: 0 0 24px rgba(0, 229, 255, 0.22);
+        }
+        .price-card h1 { color: var(--primary); font-size: 42px; margin: 15px 0; }
+        .price-card ul { list-style: none; margin: 25px 0; text-align: left; }
+        .price-card ul li { margin: 12px 0; color: var(--text-light); }
+        .price-card button { width: 100%; padding: 12px; border: none; border-radius: 30px; background: var(--primary); color: #000; font-weight: 600; cursor: pointer; transition: .3s; }
+        .price-card button:hover { transform: translateY(-3px); box-shadow: 0 0 20px var(--primary); }
+        .featured { border: 2px solid var(--primary); }
+        .plan-feedback {
+            margin-top: 12px;
+            font-size: 0.82rem;
+            color: var(--primary);
+            min-height: 20px;
+            font-weight: 500;
+        }
+
+        .contact { width: 90%; margin: 100px auto; }
+        .contact-container { display: grid; grid-template-columns: 1fr; max-width: 800px; margin: auto; }
+        .contact-form { display: flex; flex-direction: column; gap: 15px; }
+        .contact-form input, .contact-form textarea { background: #111827; border: none; padding: 15px; color: white; border-radius: 12px; outline: none; }
+        .contact-form button { background: var(--primary); color: #000; border: none; padding: 14px; border-radius: 30px; font-weight: 600; cursor: pointer; }
+
+        footer { background: #08101f; margin-top: 100px; padding: 50px 20px; text-align: center; border-top: 1px solid rgba(255, 255, 255, .08); }
+        .footer-content img {
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 0 15px var(--primary));
+        }
+        .footer-content h2 { font-size: 24px; margin-bottom: 8px; }
+        .footer-content p { color: var(--text-light); font-size: 14px; line-height: 1.6; }
+
+        @media(max-width: 900px) {
+            .chat-container-wrapper { flex-direction: column; }
+            .chat-sidebar { width: 100%; height: auto; max-height: 240px; }
+            .starter-cards-grid { grid-template-columns: repeat(2, minmax(120px, 1fr)); }
+            .hero { flex-direction: column-reverse; text-align: center; }
+            .hero-buttons { justify-content: center; }
+            .hero-right img { width: 280px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="./logo.png" alt="NovaAI Logo">
+                <h2>NovaAI</h2>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Use Cases</a></li>
+                <li><a href="#chat">Demo Chat</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="#chat" class="start-btn">Try NovaAI</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-left">
+            <span class="hero-tag">🏆 Expo Edition v5.7 • 50+ Features • Gemini + Live Market AI</span>
+            <h1>Experience the Power of <span>Artificial Intelligence</span></h1>
+            <p>NovaAI connects to your Gemini backend with live market data for natural conversations, general knowledge, updates, crypto setups, image generation, image vision, file uploads, unlimited voice, saved chats, and 50+ smart features.</p>
+            <div class="hero-buttons">
+                <a href="#chat" class="btn">Start Chat</a>
+                <a href="#features" class="btn-outline">Explore Features</a>
+            </div>
+        </div>
+        <div class="hero-right">
+            <img src="./ai-avatar.png" alt="NovaAI Assistant" id="heroAvatar">
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="section-title">
+            <h2>AI Assistant Use Cases</h2>
+            <p>Built for learning, market analysis, media/file workflows, coding, and daily tasks.</p>
+        </div>
+        <div class="features-container">
+            <div class="feature-card" onclick="selectUseCase('World Knowledge, Updates, Locations & Books')">
+                <i class="fa-solid fa-earth-americas"></i>
+                <h3>Knowledge & Updates</h3>
+                <p>Ask about current topics, celebrities, places, books, coding, and general knowledge.</p>
+            </div>
+            <div class="feature-card" onclick="selectUseCase('Crypto, Forex & Stock Market Analysis')">
+                <i class="fa-solid fa-chart-line"></i>
+                <h3>Markets & Setups</h3>
+                <p>Live prices, timeframes, trend structure, support/resistance, and educational trade plans.</p>
+            </div>
+            <div class="feature-card" onclick="selectUseCase('Task & Browser Automation')">
+                <i class="fa-solid fa-bolt"></i>
+                <h3>Commands & Tools</h3>
+                <p>Open any website or domain, run calculations, check time, and manage saved chats.</p>
+            </div>
+            <div class="feature-card" onclick="selectUseCase('Picture, Video & Document Upload')">
+                <i class="fa-solid fa-file-lines"></i>
+                <h3>Media & Vision Docs</h3>
+                <p>Upload pictures, videos, and documents for preview, analysis, and Q&A.</p>
+            </div>
+            <div class="feature-card" onclick="selectUseCase('AI Image & Visual Generation')">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <h3>AI Image & Visuals</h3>
+                <p>Generate custom images directly with Gemini from chat prompts.</p>
+            </div>
+            <div class="feature-card" onclick="selectUseCase('Study Notes, Writing & Code Assistant')">
+                <i class="fa-solid fa-code"></i>
+                <h3>Study & Code Help</h3>
+                <p>Break down tough concepts, draft content, and debug code step by step.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="chat-demo" id="chat">
+        <div class="section-title">
+            <h2>Try NovaAI</h2>
+            <p>Clean AI workspace with saved sessions, 50+ features, saved API key, and live responses.</p>
+        </div>
+
+        <div class="chat-container-wrapper">
+            <div class="chat-sidebar">
+                <button class="new-chat-btn" id="newChatBtn"><i class="fa-solid fa-plus"></i> New Chat</button>
+                <button class="export-chat-btn" id="exportChatBtn"><i class="fa-solid fa-download"></i> Export Chat (.txt)</button>
+                <input type="text" class="chat-search-input" id="chatSearchInput" placeholder="🔍 Search saved chats...">
+                <div style="font-size: 0.78rem; color: var(--text-light); margin-bottom: 8px;">Saved Chats</div>
+                <div class="history-list" id="sidebarHistory"></div>
+            </div>
+
+            <div class="chat-container main-chat-area">
+                <div class="chat-header">
+                    <img src="./logo.png" alt="NovaAI">
+                    <span class="title-text" id="activeChatTitle">NovaAI Workspace</span>
+
+                    <button type="button" class="hub-open-btn" id="openApiKeyBtn">
+                        <i class="fa-solid fa-key"></i> <span id="apiKeyBtnLabel">API Key</span>
+                    </button>
+
+                    <button type="button" class="hub-open-btn" id="open50HubBtn">
+                        <i class="fa-solid fa-grid"></i> 50+ Features
+                    </button>
+
+                    <div class="live-state-pill" id="liveStatePill">🔵 Ready</div>
+
+                    <button type="button" class="clear-msg-btn" id="clearCurrentChatBtn" title="Reset current chat">
+                        <i class="fa-solid fa-broom"></i> Reset
+                    </button>
+
+                    <button class="voice-toggle-btn" id="voiceToggleBtn" title="Toggle Voice ON/OFF">
+                        <i class="fa-solid fa-volume-high" id="voiceIcon"></i>
+                    </button>
+                </div>
+
+                <div class="chat-body" id="chatBody"></div>
+
+                <div class="attached-preview" id="attachedPreview">
+                    <span id="attachedFileLabel">No file attached</span>
+                    <button type="button" id="clearAttachmentBtn" style="background:transparent; border:none; color:#ff4d6d; cursor:pointer; font-weight:600;">Remove ✕</button>
+                </div>
+
+                <div class="chat-input">
+                    <input type="file" id="fileUploadInput" accept="image/*,video/*,.txt,.md,.csv,.json,.pdf,.doc,.docx" style="display:none;">
+                    <button type="button" id="attachBtn" class="icon-btn" title="Upload Picture, Video, or Document">
+                        <i class="fa-solid fa-paperclip"></i>
+                    </button>
+                    <button type="button" id="micBtn" class="icon-btn" title="Voice Input" style="color:var(--primary);">
+                        <i class="fa-solid fa-microphone"></i>
+                    </button>
+                    <input type="text" id="userInput" placeholder="Ask NovaAI anything..." autocomplete="off">
+                    <button type="button" id="sendBtn">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Saved Gemini API Key Modal -->
+    <div class="features-modal-backdrop" id="apiKeyModalBackdrop" onclick="if(event.target===this) closeApiKeyModal()">
+        <div class="features-modal key-modal-box">
+            <div class="modal-top">
+                <h3>🔑 Saved Gemini API Key</h3>
+                <button type="button" class="modal-close-btn" onclick="closeApiKeyModal()">Close ✕</button>
+            </div>
+            <p style="color: var(--text-light); font-size: 0.85rem; line-height: 1.6;">
+                Apni Gemini API key ek baar yahan save karein. Yeh aapke browser mein mehfooz rahegi—baar-baar likhne ki zaroorat nahi paregi.
+            </p>
+            <input type="password" class="key-input" id="geminiKeyInput" placeholder="Paste your Gemini API key here (AIza...)" autocomplete="off">
+            <div id="apiKeyStatusText" style="font-size: 0.8rem; color: var(--primary);"></div>
+            <div style="display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap;">
+                <button type="button" class="clear-msg-btn" id="clearSavedApiKeyBtn">Remove Key</button>
+                <button type="button" class="new-chat-btn" id="saveApiKeyBtn" style="margin-bottom: 0; padding: 10px 18px;">Save Key</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 52 Features Modal -->
+    <div class="features-modal-backdrop" id="featuresModalBackdrop" onclick="if(event.target===this) close50Hub()">
+        <div class="features-modal">
+            <div class="modal-top">
+                <h3>⚡ NovaAI 50+ Features Directory (52 Features)</h3>
+                <button type="button" class="modal-close-btn" onclick="close50Hub()">Close ✕</button>
+            </div>
+            <div class="modal-controls">
+                <input type="text" class="modal-search" id="featureHubSearch" placeholder="Search across 50+ features (e.g. rsi, code, roman urdu, uuid, email)...">
+            </div>
+            <div class="cat-pills" id="featureCatPills"></div>
+            <div class="features-grid-50" id="featuresGrid50"></div>
+        </div>
+    </div>
+
+    <section class="pricing" id="pricing">
+        <div class="section-title">
+            <h2>Choose Your Plan</h2>
+            <p>Flexible options for students, traders, and creators.</p>
+        </div>
+        <div class="pricing-container">
+            <div class="price-card" id="cardFree" onclick="triggerPriceCardAnim('cardFree', 'Free')">
+                <h3>Free</h3>
+                <h1>$0</h1>
+                <p>Forever Free</p>
+                <ul>
+                    <li><i class="fa-solid fa-check"></i> Multi-Session Saved Chats</li>
+                    <li><i class="fa-solid fa-check"></i> File & Media Previews</li>
+                    <li><i class="fa-solid fa-check"></i> Live Market & AI Chat</li>
+                </ul>
+                <button onclick="event.stopPropagation(); selectPlan('Free', 'cardFree')">Get Started</button>
+                <div class="plan-feedback" id="feedbackFree"></div>
+            </div>
+
+            <div class="price-card featured" id="cardPro" onclick="triggerPriceCardAnim('cardPro', 'Pro')">
+                <span class="badge" style="background:var(--primary); color:#000; padding:5px 15px; border-radius:20px; font-size:12px; font-weight:600;">Most Popular</span>
+                <h3>Pro</h3>
+                <h1>$19</h1>
+                <p>Per Month</p>
+                <ul>
+                    <li><i class="fa-solid fa-check"></i> Gemini + Live Market Breakdowns</li>
+                    <li><i class="fa-solid fa-check"></i> Multi-Timeframe Chart Setups</li>
+                    <li><i class="fa-solid fa-check"></i> Image Generation, Vision & Voice</li>
+                </ul>
+                <button onclick="event.stopPropagation(); selectPlan('Pro', 'cardPro')">Choose Pro</button>
+                <div class="plan-feedback" id="feedbackPro"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="section-title">
+            <h2>Contact NovaAI</h2>
+            <p>Send a message or feedback anytime.</p>
+        </div>
+        <div class="contact-container">
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('Message sent successfully!'); this.reset();">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea rows="5" placeholder="Write your message..." required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <img src="./logo.png" alt="NovaAI Logo">
+            <h2>NovaAI</h2>
+            <p>Intelligent AI Assistant for Learning, Trading & Productivity.</p>
+            <p class="copyright" style="margin-top:15px; color:var(--text-light); font-size:14px;">
+                © 2026 NovaAI. All Rights Reserved.<br>Designed & Developed by <strong>Mehak Azeem</strong>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        const NOVA_FEATURES_52 = [
+            { title: "Live Crypto Price Check", cat: "Markets", prompt: "Give me live price and 24h performance for BTC and ETH." },
+            { title: "4H Swing Trade Setup", cat: "Markets", prompt: "Give me a clear 4h technical setup for NEAR/USDT with support, resistance, and scenarios." },
+            { title: "1H Scalping / Intraday View", cat: "Markets", prompt: "Analyze STRK/USDT on the 1h timeframe with key levels and momentum." },
+            { title: "RSI & EMA Indicator Breakdown", cat: "Markets", prompt: "Explain RSI and 50/200 EMA trend reading for SOL/USDT in simple words." },
+            { title: "Forex Pair Trend Analysis", cat: "Markets", prompt: "Give me a 4h market trend and key levels overview for EUR/USD." },
+            { title: "Support & Resistance Zones", cat: "Markets", prompt: "Identify key support and resistance levels and how traders react to them on BTC/USDT." },
+            { title: "Breakout vs Pullback Plan", cat: "Markets", prompt: "Compare breakout confirmation vs pullback entry rules on a chart setup." },
+            { title: "Risk & Position Sizing Guide", cat: "Markets", prompt: "Show how to calculate risk per trade and stop-loss placement responsibly." },
+
+            { title: "Concept Explainer (ELI5)", cat: "Study", prompt: "Explain how blockchain and smart contracts work in simple Roman Urdu/English." },
+            { title: "Quick Study Notes", cat: "Study", prompt: "Create structured study bullet notes on Photosynthesis or Newton's Laws." },
+            { title: "Practice Quiz Generator", cat: "Study", prompt: "Give me 5 multiple-choice practice questions with answers on World Geography." },
+            { title: "Book & Topic Summary", cat: "Study", prompt: "Summarize the main takeaways of Atomic Habits in 6 clear points." },
+            { title: "Roman Urdu <-> English Help", cat: "Study", prompt: "Translate and polish this line in natural Roman Urdu and formal English: Aaj ka din bohat acha raha." },
+            { title: "Exam Revision Plan", cat: "Study", prompt: "Make a focused 3-day revision timetable for an upcoming exam." },
+            { title: "Compare Two Topics", cat: "Study", prompt: "Compare Machine Learning vs Deep Learning with clear bullet points." },
+
+            { title: "Professional Email Writer", cat: "Writing", prompt: "Write a polite, clear email requesting a project demo meeting." },
+            { title: "Social Media Caption", cat: "Writing", prompt: "Write 3 catchy captions for an AI project showcase post." },
+            { title: "Bullet Point Summarizer", cat: "Writing", prompt: "Summarize the benefits of AI assistants in daily productivity in 5 bullets." },
+            { title: "Pros & Cons Table", cat: "Writing", prompt: "List pros and cons of remote work vs office work." },
+            { title: "Daily To-Do Schedule", cat: "Writing", prompt: "Create a balanced productive daily schedule for a student and developer." },
+            { title: "Speech / Presentation Script", cat: "Writing", prompt: "Write a short 60-second presentation intro for NovaAI at a tech expo." },
+            { title: "Idea Brainstormer", cat: "Writing", prompt: "Give 7 creative project ideas combining AI and web apps." },
+
+            { title: "Write Code Snippet", cat: "Coding", prompt: "Write a clean JavaScript function to debounce search input." },
+            { title: "Debug / Fix Error", cat: "Coding", prompt: "Explain common causes and fixes for CORS and 429 errors in Node.js APIs." },
+            { title: "Code Line-by-Line Explain", cat: "Coding", prompt: "Explain how async/await and fetch work in JavaScript." },
+            { title: "HTML / CSS UI Tip", cat: "Coding", prompt: "Give clean CSS tips for responsive cards and dark UI." },
+            { title: "SQL / JSON Formatter", cat: "Coding", prompt: "Show an example SQL query with WHERE, ORDER BY, and LIMIT." },
+            { title: "Regex Pattern Helper", cat: "Coding", prompt: "Give a regular expression to validate an email address with explanation." },
+            { title: "Git Commands Cheat Sheet", cat: "Coding", prompt: "List essential Git commands for daily project commits and branches." },
+
+            { title: "Generate AI Image", cat: "Media", prompt: "generate image of futuristic neon AI command center desk" },
+            { title: "Image Vision Q&A", cat: "Media", prompt: "How can I upload an image or chart screenshot for NovaAI to analyze?" },
+            { title: "Video Preview & Notes", cat: "Media", prompt: "How does NovaAI handle uploaded video files in chat?" },
+            { title: "Document / CSV Reader", cat: "Media", prompt: "How can I attach a text, CSV, or document file for summary?" },
+            { title: "Copy Any AI Reply", cat: "Media", prompt: "Tell me how to copy and reuse any AI message cleanly." },
+            { title: "Regenerate Alternative Reply", cat: "Media", prompt: "Give me an alternative, more concise version of your previous answer." },
+
+            { title: "Voice Output (TTS)", cat: "Voice", prompt: "Say hello in a friendly way so I can test voice output." },
+            { title: "Mute / Unmute Voice", cat: "Voice", prompt: "Explain how the voice toggle button works in the chat header." },
+            { title: "Microphone Voice Input", cat: "Voice", prompt: "How do I use the microphone button to speak my prompt?" },
+            { title: "Avatar Speaking Pulse", cat: "Voice", prompt: "What happens on the hero avatar when NovaAI speaks?" },
+            { title: "Multi-Language Speech", cat: "Voice", prompt: "Kya main Roman Urdu aur English dono mein baat kar sakti hoon?" },
+
+            { title: "Multi-Session Saved Chats", cat: "Tools", prompt: "Explain how saved chat threads persist in the sidebar." },
+            { title: "Create New Chat Thread", cat: "Tools", prompt: "How do I start a fresh chat session anytime?" },
+            { title: "Search Saved Chats", cat: "Tools", prompt: "How do I filter my saved chats quickly from the sidebar?" },
+            { title: "Export Chat to .TXT", cat: "Tools", prompt: "How can I download my current chat transcript as a text file?" },
+            { title: "Current Date & Time", cat: "Tools", prompt: "time" },
+            { title: "Instant Math Calculator", cat: "Tools", prompt: "calculate (1450 * 0.15) + 250" },
+            { title: "Open Website Command", cat: "Tools", prompt: "open youtube" },
+
+            { title: "Generate Random UUID", cat: "Tools", prompt: "/uuid" },
+            { title: "Text Word & Char Count", cat: "Tools", prompt: "/wordcount NovaAI workspace is ready for Mehak." },
+            { title: "Base64 Encode Text", cat: "Tools", prompt: "/encode NovaAI v5.7" },
+            { title: "Base64 Decode Text", cat: "Tools", prompt: "/decode Tm92YUFJIFY1Ljc=" },
+            { title: "Random Coin Flip", cat: "Tools", prompt: "/flip" },
+            { title: "Random Dice Roll", cat: "Tools", prompt: "/dice" },
+            { title: "Show Slash Commands (/help)", cat: "Tools", prompt: "/help" }
+        ];
+
+        const chatInputBox = document.getElementById("userInput");
+        const sendBtn = document.getElementById("sendBtn");
+        const micBtn = document.getElementById("micBtn");
+        const attachBtn = document.getElementById("attachBtn");
+        const fileUploadInput = document.getElementById("fileUploadInput");
+        const attachedPreview = document.getElementById("attachedPreview");
+        const attachedFileLabel = document.getElementById("attachedFileLabel");
+        const clearAttachmentBtn = document.getElementById("clearAttachmentBtn");
+        const chatBody = document.getElementById("chatBody");
+        const sidebarHistory = document.getElementById("sidebarHistory");
+        const chatSearchInput = document.getElementById("chatSearchInput");
+        const voiceToggleBtn = document.getElementById("voiceToggleBtn");
+        const voiceIcon = document.getElementById("voiceIcon");
+        const newChatBtn = document.getElementById("newChatBtn");
+        const exportChatBtn = document.getElementById("exportChatBtn");
+        const clearCurrentChatBtn = document.getElementById("clearCurrentChatBtn");
+        const open50HubBtn = document.getElementById("open50HubBtn");
+        const openApiKeyBtn = document.getElementById("openApiKeyBtn");
+        const apiKeyBtnLabel = document.getElementById("apiKeyBtnLabel");
+        const apiKeyModalBackdrop = document.getElementById("apiKeyModalBackdrop");
+        const geminiKeyInput = document.getElementById("geminiKeyInput");
+        const saveApiKeyBtn = document.getElementById("saveApiKeyBtn");
+        const clearSavedApiKeyBtn = document.getElementById("clearSavedApiKeyBtn");
+        const apiKeyStatusText = document.getElementById("apiKeyStatusText");
+        const featuresModalBackdrop = document.getElementById("featuresModalBackdrop");
+        const featureHubSearch = document.getElementById("featureHubSearch");
+        const featureCatPills = document.getElementById("featureCatPills");
+        const featuresGrid50 = document.getElementById("featuresGrid50");
+        const heroAvatar = document.getElementById("heroAvatar");
+        const liveStatePill = document.getElementById("liveStatePill");
+        const activeChatTitle = document.getElementById("activeChatTitle");
+
+        const BACKEND_BASE = (window.location.port === "5500" || window.location.protocol === "file:")
+            ? "http://localhost:3000"
+            : "";
+        const BACKEND_CHAT_URL = `${BACKEND_BASE}/api/chat`;
+        const BACKEND_IMAGE_URL = `${BACKEND_BASE}/api/generate-image`;
+
+        const USER_API_KEY_STORAGE = "novaai_saved_gemini_api_key_v1";
+        const SESSIONS_KEY = "novaai_multi_sessions_v5_7";
+        const ACTIVE_SESSION_KEY = "novaai_active_session_v5_7";
+
+        let isVoiceEnabled = true;
+        let pendingAttachment = null;
+        let sessions = [];
+        let activeSessionId = null;
+        let selectedFeatureCat = "All";
+        let speechRunToken = 0;
+
+        function getSavedApiKey() {
+            return (localStorage.getItem(USER_API_KEY_STORAGE) || "").trim();
+        }
+
+        function updateApiKeyUi() {
+            const hasKey = Boolean(getSavedApiKey());
+            if (apiKeyBtnLabel) {
+                apiKeyBtnLabel.textContent = hasKey ? "API Key ✓" : "API Key";
+            }
+            if (apiKeyStatusText) {
+                apiKeyStatusText.textContent = hasKey
+                    ? "✅ Gemini API key browser mein saved hai."
+                    : "ℹ️ Abhi koi custom key saved nahi hai.";
+            }
+        }
+
+        window.openApiKeyModal = function () {
+            if (geminiKeyInput) geminiKeyInput.value = getSavedApiKey();
+            updateApiKeyUi();
+            if (apiKeyModalBackdrop) apiKeyModalBackdrop.classList.add("open");
+        };
+
+        window.closeApiKeyModal = function () {
+            if (apiKeyModalBackdrop) apiKeyModalBackdrop.classList.remove("open");
+        };
+
+        if (openApiKeyBtn) openApiKeyBtn.addEventListener("click", openApiKeyModal);
+
+        if (saveApiKeyBtn) {
+            saveApiKeyBtn.addEventListener("click", () => {
+                const val = (geminiKeyInput ? geminiKeyInput.value : "").trim();
+                if (!val) {
+                    localStorage.removeItem(USER_API_KEY_STORAGE);
+                } else {
+                    localStorage.setItem(USER_API_KEY_STORAGE, val);
+                }
+                updateApiKeyUi();
+                closeApiKeyModal();
+            });
+        }
+
+        if (clearSavedApiKeyBtn) {
+            clearSavedApiKeyBtn.addEventListener("click", () => {
+                localStorage.removeItem(USER_API_KEY_STORAGE);
+                if (geminiKeyInput) geminiKeyInput.value = "";
+                updateApiKeyUi();
+            });
+        }
+
+        function getRequestHeaders() {
+            const headers = { "Content-Type": "application/json" };
+            const savedKey = getSavedApiKey();
+            if (savedKey) {
+                headers["x-gemini-api-key"] = savedKey;
+            }
+            return headers;
+        }
+
+        function currentTimeLabel() {
+            return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        }
+
+        function setLiveStatus(label) {
+            if (liveStatePill) liveStatePill.textContent = label;
+        }
+
+        function setAvatarSpeaking(active) {
+            if (!heroAvatar) return;
+            if (active) {
+                heroAvatar.classList.add("speaking");
+                setLiveStatus("🔊 Speaking...");
+            } else {
+                heroAvatar.classList.remove("speaking");
+                setLiveStatus("🔵 Ready");
+            }
+        }
+
+        function renderWorkspaceWelcome() {
+            const welcomeDiv = document.createElement("div");
+            welcomeDiv.className = "workspace-welcome";
+            welcomeDiv.dataset.welcomeBanner = "true";
+            welcomeDiv.innerHTML = `
+                <div class="workspace-badge"><img src="./logo.png" alt="NovaAI Logo"></div>
+                <h3>How can NovaAI help you today</h3>
+                <p>Ask anything, generate images with Gemini, run a quick tool, or start with an action below.</p>
+                <div class="starter-cards-grid">
+                    <div class="starter-tile" onclick="handleUserQuery('Give me a clear 4h technical setup for NEAR/USDT with support and resistance.')">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <div class="st-title">Market Analysis</div>
+                        <div class="st-sub">Live prices, trends & chart levels</div>
+                    </div>
+                    <div class="starter-tile" onclick="handleUserQuery('generate image of a futuristic neon AI workspace')">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <div class="st-title">Gemini Image</div>
+                        <div class="st-sub">Generate AI images from prompt</div>
+                    </div>
+                    <div class="starter-tile" onclick="open50Hub()">
+                        <i class="fa-solid fa-grid"></i>
+                        <div class="st-title">50+ Features</div>
+                        <div class="st-sub">Browse all 52 tools & prompts</div>
+                    </div>
+                    <div class="starter-tile" onclick="openApiKeyModal()">
+                        <i class="fa-solid fa-key"></i>
+                        <div class="st-title">Save API Key</div>
+                        <div class="st-sub">Save Gemini key once in browser</div>
+                    </div>
+                </div>
+            `;
+            chatBody.appendChild(welcomeDiv);
+        }
+
+        function removeWorkspaceWelcome() {
+            const existing = chatBody.querySelector('[data-welcome-banner="true"]');
+            if (existing) existing.remove();
+        }
+
+        window.open50Hub = function () {
+            if (featuresModalBackdrop) featuresModalBackdrop.classList.add("open");
+            render50FeaturesHub();
+        };
+
+        window.close50Hub = function () {
+            if (featuresModalBackdrop) featuresModalBackdrop.classList.remove("open");
+        };
+
+        if (open50HubBtn) open50HubBtn.addEventListener("click", open50Hub);
+        if (featureHubSearch) featureHubSearch.addEventListener("input", render50FeaturesGrid);
+
+        function render50FeaturesHub() {
+            const categories = ["All", ...new Set(NOVA_FEATURES_52.map(f => f.cat))];
+            if (featureCatPills) {
+                featureCatPills.innerHTML = "";
+                categories.forEach(cat => {
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = "cat-pill" + (selectedFeatureCat === cat ? " active" : "");
+                    btn.textContent = cat;
+                    btn.onclick = () => {
+                        selectedFeatureCat = cat;
+                        render50FeaturesHub();
+                    };
+                    featureCatPills.appendChild(btn);
+                });
+            }
+            render50FeaturesGrid();
+        }
+
+        function render50FeaturesGrid() {
+            if (!featuresGrid50) return;
+            const q = (featureHubSearch ? featureHubSearch.value : "").trim().toLowerCase();
+            const list = NOVA_FEATURES_52.filter(item => {
+                const catOk = selectedFeatureCat === "All" || item.cat === selectedFeatureCat;
+                const qOk = !q || item.title.toLowerCase().includes(q) || item.cat.toLowerCase().includes(q) || item.prompt.toLowerCase().includes(q);
+                return catOk && qOk;
+            });
+
+            featuresGrid50.innerHTML = "";
+            list.forEach((item, idx) => {
+                const card = document.createElement("div");
+                card.className = "f50-item";
+                card.innerHTML = `
+                    <div class="f50-cat">${idx + 1}. ${escapeHtml(item.cat)}</div>
+                    <div class="f50-title">${escapeHtml(item.title)}</div>
+                `;
+                card.onclick = () => {
+                    close50Hub();
+                    document.getElementById("chat").scrollIntoView({ behavior: "smooth" });
+                    handleUserQuery(item.prompt);
+                };
+                featuresGrid50.appendChild(card);
+            });
+        }
+
+        window.triggerPriceCardAnim = function (cardId, planName) {
+            const card = document.getElementById(cardId);
+            if (!card) return;
+
+            document.querySelectorAll(".price-card").forEach(c => {
+                c.classList.remove("clicked-anim", "selected-plan");
+            });
+            document.querySelectorAll(".plan-feedback").forEach(f => {
+                f.textContent = "";
+            });
+
+            void card.offsetWidth;
+            card.classList.add("clicked-anim", "selected-plan");
+
+            const fb = document.getElementById(planName === "Free" ? "feedbackFree" : "feedbackPro");
+            if (fb) fb.textContent = `✨ ${planName} plan selected`;
+        };
+
+        function createNewSession(title = "New Chat") {
+            const id = "sess_" + Date.now() + "_" + Math.random().toString(36).substring(2, 6);
+            const session = { id, title, messages: [] };
+            sessions.unshift(session);
+            activeSessionId = id;
+            persistSessions();
+            renderCurrentSession();
+            renderSidebarSessions();
+        }
+
+        function persistSessions() {
+            localStorage.setItem(SESSIONS_KEY, JSON.stringify(sessions));
+            localStorage.setItem(ACTIVE_SESSION_KEY, activeSessionId);
+        }
+
+        function getActiveSession() {
+            return sessions.find(s => s.id === activeSessionId) || sessions[0];
+        }
+
+        function syncCurrentDomToSession(firstUserText = "") {
+            const sess = getActiveSession();
+            if (!sess) return;
+
+            const msgs = [];
+            document.querySelectorAll("#chatBody .message").forEach(msg => {
+                if (msg.dataset.transient === "true") return;
+                const isUser = msg.classList.contains("user");
+                const textElem = msg.querySelector(".text");
+                if (textElem) {
+                    msgs.push({
+                        sender: isUser ? "user" : "ai",
+                        html: isUser ? textElem.innerHTML : `<img src="./logo.png" alt="AI" class="avatar-img">${textElem.outerHTML}`,
+                        plain: textElem.innerText.trim()
+                    });
+                }
+            });
+
+            sess.messages = msgs;
+            if (firstUserText && (sess.title === "New Chat" || sess.title === "NovaAI Workspace")) {
+                sess.title = firstUserText.slice(0, 34);
+                if (activeChatTitle) activeChatTitle.textContent = sess.title;
+            }
+            persistSessions();
+            renderSidebarSessions();
+        }
+
+        function renderCurrentSession() {
+            const sess = getActiveSession();
+            if (!sess) return;
+            activeSessionId = sess.id;
+            if (activeChatTitle) activeChatTitle.textContent = sess.title || "NovaAI Workspace";
+
+            chatBody.innerHTML = "";
+            if (!sess.messages || sess.messages.length === 0) {
+                renderWorkspaceWelcome();
+            } else {
+                sess.messages.forEach(m => {
+                    const msgDiv = document.createElement("div");
+                    msgDiv.className = `message ${m.sender}`;
+                    msgDiv.innerHTML = m.sender === "ai"
+                        ? m.html
+                        : `<div class="text">${m.html}</div>`;
+                    chatBody.appendChild(msgDiv);
+                });
+            }
+            chatBody.scrollTop = chatBody.scrollHeight;
+            persistSessions();
+        }
+
+        function deleteSessionById(sessionId, event) {
+            if (event) event.stopPropagation();
+            sessions = sessions.filter(s => s.id !== sessionId);
+            if (sessions.length === 0) {
+                createNewSession("New Chat");
+                return;
+            }
+            if (activeSessionId === sessionId) {
+                activeSessionId = sessions[0].id;
+            }
+            persistSessions();
+            renderCurrentSession();
+            renderSidebarSessions();
+        }
+
+        function renderSidebarSessions() {
+            if (!sidebarHistory) return;
+            const query = (chatSearchInput ? chatSearchInput.value : "").trim().toLowerCase();
+            sidebarHistory.innerHTML = "";
+
+            const filtered = query
+                ? sessions.filter(s => (s.title || "").toLowerCase().includes(query))
+                : sessions;
+
+            filtered.forEach(sess => {
+                const row = document.createElement("div");
+                row.className = "history-item" + (sess.id === activeSessionId ? " active" : "");
+
+                const labelSpan = document.createElement("span");
+                labelSpan.title = sess.title;
+                labelSpan.textContent = `💬 ${sess.title}`;
+                labelSpan.style.overflow = "hidden";
+                labelSpan.style.textOverflow = "ellipsis";
+                labelSpan.style.flex = "1";
+                labelSpan.onclick = () => {
+                    activeSessionId = sess.id;
+                    renderCurrentSession();
+                    renderSidebarSessions();
+                };
+
+                const delBtn = document.createElement("button");
+                delBtn.type = "button";
+                delBtn.title = "Delete chat";
+                delBtn.innerHTML = `<i class="fa-solid fa-trash"></i>`;
+                delBtn.style.background = "transparent";
+                delBtn.style.border = "none";
+                delBtn.style.color = "#ff5c77";
+                delBtn.style.cursor = "pointer";
+                delBtn.style.fontSize = "0.78rem";
+                delBtn.style.padding = "2px 4px";
+                delBtn.onclick = (ev) => deleteSessionById(sess.id, ev);
+
+                row.appendChild(labelSpan);
+                row.appendChild(delBtn);
+                sidebarHistory.appendChild(row);
+            });
+        }
+
+        if (chatSearchInput) {
+            chatSearchInput.addEventListener("input", renderSidebarSessions);
+        }
+
+        if (clearCurrentChatBtn) {
+            clearCurrentChatBtn.addEventListener("click", () => {
+                const sess = getActiveSession();
+                if (!sess) return;
+                sess.title = "New Chat";
+                sess.messages = [];
+                persistSessions();
+                renderCurrentSession();
+                renderSidebarSessions();
+            });
+        }
+
+        function initSessions() {
+            updateApiKeyUi();
+            try {
+                const saved = JSON.parse(localStorage.getItem(SESSIONS_KEY) || "null");
+                const savedActive = localStorage.getItem(ACTIVE_SESSION_KEY);
+                if (Array.isArray(saved) && saved.length > 0) {
+                    sessions = saved;
+                    activeSessionId = saved.some(s => s.id === savedActive) ? savedActive : saved[0].id;
+                    renderCurrentSession();
+                    renderSidebarSessions();
+                    return;
+                }
+            } catch (_) {}
+            createNewSession("New Chat");
+        }
+
+        newChatBtn.addEventListener("click", () => createNewSession("New Chat"));
+
+        exportChatBtn.addEventListener("click", () => {
+            const sess = getActiveSession();
+            if (!sess) return;
+            const lines = [`NovaAI Chat Export — ${sess.title}`, "========================================", ""];
+            sess.messages.forEach(m => {
+                const who = m.sender === "user" ? "Mehak" : "NovaAI";
+                lines.push(`${who}: ${m.plain}`, "");
+            });
+            const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `${(sess.title || "novaai-chat").toLowerCase().replace(/[^a-z0-9]+/g, "-")}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+        });
+
+        voiceToggleBtn.addEventListener("click", () => {
+            isVoiceEnabled = !isVoiceEnabled;
+            if (isVoiceEnabled) {
+                voiceToggleBtn.classList.remove("muted");
+                voiceIcon.className = "fa-solid fa-volume-high";
+                speak("Voice enabled");
+            } else {
+                speechRunToken++;
+                voiceToggleBtn.classList.add("muted");
+                voiceIcon.className = "fa-solid fa-volume-xmark";
+                if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+                setAvatarSpeaking(false);
+            }
+        });
+
+        attachBtn.addEventListener("click", () => fileUploadInput.click());
+
+        clearAttachmentBtn.addEventListener("click", () => {
+            pendingAttachment = null;
+            fileUploadInput.value = "";
+            attachedPreview.style.display = "none";
+            attachedFileLabel.textContent = "";
+        });
+
+        fileUploadInput.addEventListener("change", (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const isTextDoc = /\.(txt|md|csv|json|log|js|html|css|xml)$/i.test(file.name) || file.type.startsWith("text/");
+            const readerData = new FileReader();
+
+            readerData.onload = () => {
+                pendingAttachment = {
+                    name: file.name,
+                    type: file.type || "application/octet-stream",
+                    sizeKB: (file.size / 1024).toFixed(1),
+                    dataUrl: readerData.result,
+                    textContent: ""
+                };
+
+                if (isTextDoc) {
+                    const textReader = new FileReader();
+                    textReader.onload = () => {
+                        pendingAttachment.textContent = String(textReader.result || "").slice(0, 3500);
+                    };
+                    textReader.readAsText(file);
+                }
+
+                attachedFileLabel.textContent = `📎 Attached: ${file.name} (${pendingAttachment.sizeKB} KB)`;
+                attachedPreview.style.display = "flex";
+            };
+
+            readerData.readAsDataURL(file);
+        });
+
+        document.addEventListener("DOMContentLoaded", () => initSessions());
+
+        // Unlimited-length speech using browser Web Speech API chunks
+        function speak(text) {
+            if (!isVoiceEnabled || !("speechSynthesis" in window)) return;
+
+            const cleanText = String(text || "")
+                .replace(/https?:\/\/[^\s]+/g, "")
+                .replace(/<[^>]+>/g, " ")
+                .replace(/[*#_`|~-]/g, " ")
+                .replace(/[\u{1F600}-\u{1F64F}\u{1F300}-\u{1F5FF}\u{1F680}-\u{1F6FF}\u{2600}-\u{26FF}]/gu, "")
+                .replace(/\s+/g, " ")
+                .trim();
+
+            if (!cleanText) return;
+
+            const currentToken = ++speechRunToken;
+            window.speechSynthesis.cancel();
+
+            const sentences = cleanText.match(/[^.!?]+[.!?]*|.+$/g) || [cleanText];
+            const chunks = [];
+            let currentChunk = "";
+
+            for (const s of sentences) {
+                const part = s.trim();
+                if (!part) continue;
+                if ((currentChunk + " " + part).trim().length > 260 && currentChunk) {
+                    chunks.push(currentChunk.trim());
+                    currentChunk = part;
+                } else {
+                    currentChunk = (currentChunk + " " + part).trim();
+                }
+            }
+            if (currentChunk) chunks.push(currentChunk);
+
+            setAvatarSpeaking(true);
+
+            let idx = 0;
+            function speakNext() {
+                if (currentToken !== speechRunToken || !isVoiceEnabled) {
+                    setAvatarSpeaking(false);
+                    return;
+                }
+                if (idx >= chunks.length) {
+                    setAvatarSpeaking(false);
+                    return;
+                }
+
+                const piece = chunks[idx++];
+                const isUrduOrRoman = /\b(hai|hain|kya|mein|aur|kese|kaise|aap|tum|main|karna|chahiye)\b/i.test(piece) || /[\u0600-\u06FF]/.test(piece);
+                const utterance = new SpeechSynthesisUtterance(piece);
+                utterance.rate = 1.0;
+                utterance.lang = isUrduOrRoman ? "ur-PK" : "en-US";
+                utterance.onend = speakNext;
+                utterance.onerror = speakNext;
+                window.speechSynthesis.speak(utterance);
+            }
+
+            speakNext();
+        }
+
+        function formatCleanText(rawText) {
+            let text = String(rawText || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            text = text.replace(/\|/g, " • ").replace(/[-]{3,}/g, "");
+            text = text.replace(/^### (.*$)/gim, '<h4 style="color:#00E5FF; margin:10px 0 5px 0;">$1</h4>');
+            text = text.replace(/^## (.*$)/gim, '<h3 style="color:#00E5FF; margin:12px 0 6px 0;">$1</h3>');
+            text = text.replace(/\*\*(.*?)\*\*/g, '<strong style="color:#00ff88;">$1</strong>');
+            text = text.replace(/^\* /gim, "• ").replace(/^- /gim, "• ");
+            text = text.replace(/\n/g, "<br>");
+            return text;
+        }
+
+        function escapeHtml(text) {
+            return String(text || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        }
+
+        function addMessage(text, sender, isRawHtml = false, saveToStorage = true, isTransient = false) {
+            removeWorkspaceWelcome();
+            const msgDiv = document.createElement("div");
+            msgDiv.className = `message ${sender}`;
+            if (isTransient) msgDiv.dataset.transient = "true";
+
+            const uniqueId = "msg_" + Math.random().toString(36).substring(2, 9);
+            msgDiv.setAttribute("id", uniqueId);
+
+            if (sender === "ai") {
+                const formattedContent = isRawHtml ? text : formatCleanText(text);
+                msgDiv.innerHTML = `
+                    <img src="./logo.png" alt="AI" class="avatar-img">
+                    <div class="text" style="line-height: 1.65;">
+                        ${formattedContent}
+                        <div class="msg-meta">${currentTimeLabel()}</div>
+                        ${!isTransient ? `
+                            <div style="margin-top:8px; display:flex; gap:10px;">
+                                <button onclick="copyText('${uniqueId}')" style="background:transparent; border:1px solid #00ff88; color:#00ff88; padding:3px 8px; font-size:0.72rem; border-radius:6px; cursor:pointer;"><i class="fa-regular fa-copy"></i> Copy</button>
+                                <button onclick="regenerateLast()" style="background:transparent; border:1px solid #00E5FF; color:#00E5FF; padding:3px 8px; font-size:0.72rem; border-radius:6px; cursor:pointer;"><i class="fa-solid fa-rotate"></i> Regenerate</button>
+                            </div>` : ""}
+                    </div>
+                `;
+            } else {
+                msgDiv.innerHTML = `<div class="text">${escapeHtml(text)}<div class="msg-meta">${currentTimeLabel()}</div></div>`;
+            }
+
+            chatBody.appendChild(msgDiv);
+            chatBody.scrollTop = chatBody.scrollHeight;
+
+            if (saveToStorage && !isTransient) {
+                syncCurrentDomToSession(sender === "user" ? text : "");
+            }
+            return msgDiv;
+        }
+
+        window.regenerateLast = function () {
+            const userMsgs = document.querySelectorAll("#chatBody .message.user");
+            if (userMsgs.length > 0) {
+                const lastQuery = userMsgs[userMsgs.length - 1].innerText.replace(/\d{1,2}:\d{2}\s*(AM|PM)?/gi, "").trim();
+                if (lastQuery) handleUserQuery(lastQuery);
+            }
+        };
+
+        window.copyText = function (containerId) {
+            const textElement = document.getElementById(containerId);
+            if (!textElement) return;
+            const clone = textElement.cloneNode(true);
+            clone.querySelectorAll("div").forEach(b => b.remove());
+            navigator.clipboard.writeText(clone.innerText.trim()).then(() => alert("Copied to clipboard!"));
+        };
+
+        window.selectUseCase = function (useCaseName) {
+            document.getElementById("chat").scrollIntoView({ behavior: "smooth" });
+            handleUserQuery(`Give me a short, clean 4-bullet point guide for ${useCaseName}.`);
+        };
+
+        window.selectPlan = function (planName, cardId) {
+            if (cardId) triggerPriceCardAnim(cardId, planName);
+            document.getElementById("chat").scrollIntoView({ behavior: "smooth" });
+            handleUserQuery(`I selected the ${planName} plan. Please guide me through its features and setup.`);
+        };
+
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (SpeechRecognition && micBtn) {
+            const recognition = new SpeechRecognition();
+            recognition.lang = "en-US";
+            micBtn.addEventListener("click", () => {
+                try {
+                    recognition.start();
+                    micBtn.style.color = "#ff0055";
+                } catch (_) {}
+            });
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                chatInputBox.value = transcript;
+                micBtn.style.color = "var(--primary)";
+                handleUserQuery(transcript);
+            };
+            recognition.onerror = () => { micBtn.style.color = "var(--primary)"; };
+        }
+
+        async function handleUserQuery(rawQuery) {
+            const cleanQuery = String(rawQuery || "").trim();
+            if (!cleanQuery && !pendingAttachment) return;
+
+            const queryLower = cleanQuery.toLowerCase();
+            const currentFile = pendingAttachment;
+            pendingAttachment = null;
+            if (fileUploadInput) fileUploadInput.value = "";
+            if (attachedPreview) attachedPreview.style.display = "none";
+
+            addMessage(cleanQuery || `📎 ${currentFile.name}`, "user");
+            if (chatInputBox) chatInputBox.value = "";
+
+            if (queryLower === "/help") {
+                addMessage("**Available Quick Commands:**\n• `/uuid` — Generate random UUID\n• `/wordcount <text>` — Count words & characters\n• `/encode <text>` / `/decode <base64>` — Base64 tools\n• `/flip` / `/dice` — Coin flip & dice roll\n• `time` / `calculate 25*4` / `open youtube` / `generate image <prompt>`", "ai");
+                return;
+            }
+            if (queryLower === "/uuid") {
+                const id = crypto.randomUUID ? crypto.randomUUID() : "uuid-" + Date.now();
+                addMessage(`🆔 **Generated UUID:** \`${id}\``, "ai");
+                return;
+            }
+            if (queryLower.startsWith("/wordcount ")) {
+                const txt = cleanQuery.slice(11).trim();
+                const words = txt ? txt.split(/\s+/).length : 0;
+                addMessage(`📝 **Words:** ${words} | **Characters:** ${txt.length}`, "ai");
+                return;
+            }
+            if (queryLower.startsWith("/encode ")) {
+                addMessage(`🔐 **Base64 Encoded:** ${btoa(unescape(encodeURIComponent(cleanQuery.slice(8))))}`, "ai");
+                return;
+            }
+            if (queryLower.startsWith("/decode ")) {
+                try {
+                    addMessage(`🔓 **Base64 Decoded:** ${decodeURIComponent(escape(atob(cleanQuery.slice(8).trim())))}`, "ai");
+                } catch (_) {
+                    addMessage("⚠️ Invalid Base64 string.", "ai");
+                }
+                return;
+            }
+            if (queryLower === "/flip") {
+                addMessage(`🪙 **Coin Flip Result:** ${Math.random() < 0.5 ? "Heads" : "Tails"}`, "ai");
+                return;
+            }
+            if (queryLower === "/dice") {
+                addMessage(`🎲 **Dice Roll Result:** ${Math.floor(Math.random() * 6) + 1}`, "ai");
+                return;
+            }
+            if (queryLower === "time") {
+                addMessage(`⏰ **Current Time:** ${new Date().toLocaleString()}`, "ai");
+                return;
+            }
+            if (queryLower.startsWith("calculate ")) {
+                try {
+                    const expr = cleanQuery.slice(10).replace(/[^0-9+\-*/().\s]/g, "");
+                    const ans = Function(`"use strict"; return (${expr})`)();
+                    addMessage(`🧮 **Result:** ${ans}`, "ai");
+                } catch (_) {
+                    addMessage("⚠️ Invalid math expression.", "ai");
+                }
+                return;
+            }
+            if (queryLower.startsWith("open ")) {
+                const site = queryLower.replace("open ", "").trim();
+                const url = site.startsWith("http") ? site : `https://www.${site.includes(".") ? site : site + ".com"}`;
+                window.open(url, "_blank");
+                addMessage(`🌐 Opening **${url}**...`, "ai");
+                return;
+            }
+
+            // Gemini Image Generation
+            if (queryLower.startsWith("generate image") || queryLower.startsWith("/image") || queryLower.startsWith("create image")) {
+                const promptClean = cleanQuery
+                    .replace(/^(\/image|generate image of|generate image|create image of|create image)/i, "")
+                    .trim() || "futuristic neon AI workspace";
+
+                setLiveStatus("🎨 Generating...");
+                const thinkingImg = addMessage('Gemini is generating your image <span class="typing-dots"><span></span><span></span><span></span></span>', "ai", true, false, true);
+
+                try {
+                    const res = await fetch(BACKEND_IMAGE_URL, {
+                        method: "POST",
+                        headers: getRequestHeaders(),
+                        body: JSON.stringify({ prompt: promptClean })
+                    });
+                    const rawText = await res.text();
+                    const data = rawText ? JSON.parse(rawText) : {};
+
+                    if (thinkingImg && thinkingImg.parentNode) chatBody.removeChild(thinkingImg);
+                    setLiveStatus("🔵 Ready");
+
+                    if (!res.ok || data.error || !data.imageDataUrl) {
+                        addMessage(`⚠️ **Image Error:** ${data.error || "Gemini image generate nahi kar saka."}`, "ai");
+                        return;
+                    }
+
+                    const capHtml = data.caption ? `<div style="margin-top:8px;">${formatCleanText(data.caption)}</div>` : "";
+                    addMessage(
+                        `🎨 Gemini Image for **"${escapeHtml(promptClean)}"**:<br><img src="${data.imageDataUrl}" alt="Gemini AI Image" style="width:100%; max-width:520px; border-radius:10px; margin-top:8px;">${capHtml}`,
+                        "ai",
+                        true
+                    );
+                    speak(`Generated image for ${promptClean}`);
+                } catch (err) {
+                    if (thinkingImg && thinkingImg.parentNode) chatBody.removeChild(thinkingImg);
+                    setLiveStatus("🔴 Offline");
+                    addMessage(`⚠️ **Image Connection Alert:** ${err.message}`, "ai");
+                }
+                return;
+            }
+
+            // Gemini Chat
+            setLiveStatus("⚡ Thinking...");
+            const thinkingMsg = addMessage('NovaAI is thinking <span class="typing-dots"><span></span><span></span><span></span></span>', "ai", true, false, true);
+
+            try {
+                const sess = getActiveSession();
+                const history = (sess ? sess.messages : []).slice(-6).map(m => ({ sender: m.sender, text: m.plain }));
+
+                const res = await fetch(BACKEND_CHAT_URL, {
+                    method: "POST",
+                    headers: getRequestHeaders(),
+                    body: JSON.stringify({
+                        message: cleanQuery,
+                        history,
+                        fileInfo: currentFile
+                    })
+                });
+
+                const rawText = await res.text();
+                let data = {};
+                if (rawText) {
+                    try {
+                        data = JSON.parse(rawText);
+                    } catch (_) {
+                        throw new Error("Backend did not return valid JSON. Check if node server.js is running on port 3000.");
+                    }
+                }
+
+                if (thinkingMsg && thinkingMsg.parentNode) chatBody.removeChild(thinkingMsg);
+                setLiveStatus("🔵 Ready");
+
+                if (!res.ok || data.error) {
+                    addMessage(`⚠️ **Backend Alert:** ${data.error || "HTTP " + res.status}`, "ai");
+                    return;
+                }
+
+                const reply = data.reply || "No reply received.";
+                addMessage(reply, "ai");
+                speak(reply);
+            } catch (err) {
+                if (thinkingMsg && thinkingMsg.parentNode) chatBody.removeChild(thinkingMsg);
+                setLiveStatus("🔴 Offline");
+                addMessage(`⚠️ **Backend Connection Alert:** ${err.message}\n• Terminal mein \`node server.js\` chalayein ya **API Key** button se apni key save karein.`, "ai");
+            }
+        }
+
+        if (sendBtn && chatInputBox) {
+            sendBtn.addEventListener("click", () => handleUserQuery(chatInputBox.value));
+            chatInputBox.addEventListener("keypress", (e) => {
+                if (e.key === "Enter") {
+                    e.preventDefault();
+                    handleUserQuery(chatInputBox.value);
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>
